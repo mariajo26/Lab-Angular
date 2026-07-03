@@ -1,0 +1,379 @@
+:host {
+  display: block;
+  font-family: 'Outfit', sans-serif;
+  color: #2d3748;
+  background-color: #f7fafc;
+  min-height: 100vh;
+}
+
+/* Contenedor Principal */
+.app-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+/* Encabezado */
+.app-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.angular-logo {
+  background: linear-gradient(135deg, #dd0031 0%, #c3002f 100%);
+  color: white;
+  font-size: 2rem;
+  font-weight: 800;
+  width: 3.5rem;
+  height: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(221, 0, 49, 0.3);
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0;
+  background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  color: #718096;
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+/* Contenido Principal */
+.app-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Tarjetas comunes */
+.educational-card,
+.manager-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e2e8f0;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.educational-card:hover,
+.manager-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.06);
+}
+
+.educational-card h2,
+.manager-card h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #1a202c;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Grid de Arquitectura (Concepto 1) */
+.architecture-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.arch-box {
+  padding: 1.25rem;
+  border-radius: 12px;
+  border: 1px solid;
+  text-align: center;
+}
+
+.ts-box {
+  background-color: #ebf8ff;
+  border-color: #bee3f8;
+  color: #2b6cb0;
+}
+
+.ts-box h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+  color: #2b6cb0;
+}
+
+.html-box {
+  background-color: #feebc8;
+  border-color: #feebc8;
+  color: #c05621;
+}
+
+.html-box h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+  color: #c05621;
+}
+
+.css-box {
+  background-color: #e6fffa;
+  border-color: #b2f5ea;
+  color: #2c7a7b;
+}
+
+.css-box h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+  color: #2c7a7b;
+}
+
+.arch-box p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #4a5568;
+}
+
+/* Panel de Tareas - Formulario (Concepto 4) */
+.form-group {
+  margin-bottom: 2rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: #4a5568;
+  font-size: 1rem;
+}
+
+.input-group {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.input-group input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  outline: none;
+}
+
+.input-group input:focus {
+  border-color: #3182ce;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.15);
+}
+
+.input-group button {
+  padding: 0.75rem 1.5rem;
+  background-color: #3182ce;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.input-group button:hover:not(:disabled) {
+  background-color: #2b6cb0;
+}
+
+.input-group button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.input-group button:disabled {
+  background-color: #cbd5e0;
+  cursor: not-allowed;
+}
+
+/* Vista previa del Binding (Concepto 4) */
+.binding-preview {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: #edf2f7;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-left: 4px solid #4a5568;
+}
+
+.badge {
+  background-color: #4a5568;
+  color: white;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.preview-text {
+  color: #4a5568;
+  font-style: italic;
+  word-break: break-all;
+}
+
+/* Concept Callout Box */
+.concept-callout {
+  background-color: #f7fafc;
+  border-left: 4px solid #3182ce;
+  padding: 0.75rem 1rem;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 1.5rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #4a5568;
+}
+
+.concept-callout p {
+  margin: 0;
+}
+
+/* Lista de Tareas (Concepto 2 y 3) */
+.tasks-section h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #2d3748;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.task-count {
+  font-size: 0.9rem;
+  background-color: #edf2f7;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  color: #718096;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.task-item:hover {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.task-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.task-left input[type='checkbox'] {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: #3182ce;
+  cursor: pointer;
+}
+
+.task-title {
+  font-size: 1rem;
+  color: #2d3748;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.2s ease;
+}
+
+/* Directiva de Atributo [ngClass] aplicada */
+.task-completed {
+  background-color: #edf2f7;
+  border-color: #e2e8f0;
+  opacity: 0.65;
+}
+
+.task-completed .task-title {
+  text-decoration: line-through;
+  color: #a0aec0;
+}
+
+/* Botón de borrar */
+.delete-btn {
+  background: none;
+  border: none;
+  color: #e53e3e;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.delete-btn:hover {
+  background-color: #fed7d7;
+  color: #9b2c2c;
+}
+
+/* Estado Vacío */
+.empty-state {
+  text-align: center;
+  padding: 2rem;
+  color: #718096;
+  font-style: italic;
+  background-color: #f8fafc;
+  border-radius: 10px;
+  border: 1px dashed #cbd5e0;
+}
+
+/* Pie de Página */
+.app-footer {
+  margin-top: 3rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #a0aec0;
+}

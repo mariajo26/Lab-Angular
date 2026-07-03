@@ -1,0 +1,101 @@
+<div class="app-container">
+  <!-- Encabezado de la Aplicación -->
+  <header class="app-header">
+    <div class="logo-area">
+      <span class="angular-logo">A</span>
+      <h1>{{ title }}</h1>
+    </div>
+    <p class="subtitle">Proyecto Demostrativo - Conceptos Básicos de Angular</p>
+  </header>
+
+  <main class="app-content">
+
+    <!-- Sección Interactiva: Formulario de Tareas -->
+    <section class="manager-card">
+      <h2>Panel de Gestión de Tareas</h2>
+
+      <!-- Entrada de Nueva Tarea (Two-Way Data Binding) -->
+      <div class="form-group">
+        <!--
+        <label for="task-input">
+          <strong>Concepto 4: Enlace Bidireccional (Two-Way Data Binding)</strong>
+        </label>
+        -->
+        
+        <div class="input-group">
+          <input
+            id="task-input"
+            type="text"
+            [(ngModel)]="newTaskTitle"
+            placeholder="Escribe una nueva tarea..."
+            (keyup.enter)="addTask()"
+          />
+          <button (click)="addTask()" [disabled]="!newTaskTitle.trim()">Agregar Tarea</button>
+        </div>
+
+        <!-- Demostración en vivo del binding bidireccional -->
+        <div class="binding-preview">
+          <span class="badge">Live Preview:</span>
+          <span class="preview-text">{{
+            newTaskTitle || '(Escribe algo para ver cómo se enlaza en tiempo real...)'
+          }}</span>
+        </div>
+      </div>
+
+      <!-- Lista de Tareas (Directiva Estructural *ngFor y Directiva de Atributo [ngClass]) -->
+      <div class="tasks-section">
+        <h3>
+          Lista de Tareas
+          <span class="task-count">({{ tasks.length }})</span>
+        </h3>
+
+        <!-- Nota explicativa para la presentación 
+        <div class="concept-callout">
+          <p>
+            🔍 <strong>Concepto 2 (*ngFor):</strong> Dibuja dinámicamente cada elemento de la
+            lista.<br />
+            🔍 <strong>Concepto 3 ([ngClass]):</strong> Aplica estilos CSS (como tachar el texto)
+            según el estado de la tarea.
+          </p>
+        </div>
+        -->
+
+
+        <ul class="task-list">
+          <li
+            *ngFor="let task of tasks; let i = index"
+            [ngClass]="{ 'task-completed': task.completed }"
+            class="task-item"
+          >
+            <div class="task-left">
+              <!-- Checkbox para alternar estado -->
+              <input
+                type="checkbox"
+                [checked]="task.completed"
+                (change)="toggleTask(task)"
+                [id]="'check-' + task.id"
+              />
+              <label [for]="'check-' + task.id" class="task-title">
+                {{ i + 1 }}. {{ task.title }}
+              </label>
+            </div>
+
+            <!-- Botón de Eliminar (Extra) -->
+            <button class="delete-btn" (click)="deleteTask(task.id)" title="Eliminar tarea">
+              &times;
+            </button>
+          </li>
+        </ul>
+
+        <!-- Estado vacío si no quedan tareas -->
+        <div *ngIf="tasks.length === 0" class="empty-state">
+          🎉 ¡Felicidades! Completaste o eliminaste todas las tareas de la lista.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Desarrollado para demostración académica en Angular Standalone Components.</p>
+  </footer>
+</div>
